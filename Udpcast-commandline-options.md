@@ -86,21 +86,23 @@ The options described below are useful in situations where no "return channel" i
 
 Unidirectional options must be used together, or else the transfer will not work correctly. You may for example use the following command line:
 
-udp-sender --async --max-bitrate 10m --fec 8x8
+`udp-sender --async --max-bitrate 10m --fec 8x8`
 
---async
+`--async`
 
 Asynchronous mode. Do not request confirmations from the receiver. Best used together with forward error correction and bandwidth limitation, or else the receiver will abort the reception as soon as it misses a packet. When the receiver aborts the reception in such a way, it will print a list of packets lost in the slice causing the problem. You can use this list to tune the forward error correction parameters.
 
---max-bitrate bitrate
+`--max-bitrate bitrate`
 
 Limits bandwidth used by udpcast. Useful in asynchronous mode, or else the sender may send too fast for the switch and/or receiver to keep up. Bitrate may be expressed in bits per second (--bitrate 5000000), kilobits per second (--bitrate 5000k) or megabits per second (--bitrate 5m). This is the raw bitrate, including packet headers, forward error correction, retransmissions, etc. Actual payload bitrate will be lower.
---fec interleavexredundancy/stripesize
+
+`--fec interleavexredundancy/stripesize`
 
 Enables forward error correction. The goal of forward error correction is to transmit redundant data, in order to make up for packets lost in transit. Indeed, in unidirectional mode, the receivers have no way of requesting retransmission of lost packets, thus the only way to address packet loss is to include redundant information to begin with. The algorithm is designed in such a way that if r redundant packets are transmitted, that those can be used to compensate for the loss of any r packets in the same FEC group (stripe).
 
 In order to increase robustness of the FEC algorithm against burst packet losses, each slice is divided in interleave stripes. Each stripe has stripesize blocks (if not specified, stripesize is calculated by diving slice-size by interleave). For each stripe, redundancy FEC packets are added. Stripes are organized in such a fashion that consecutive packets belong to different stripes. This way, we ensure that burst losses affect different stripes, rather than using all FEC packets of a single stripe. Example: --fec 8x8/128
---rate-governor module.so:key1=value1,key2=value2
+
+`--rate-governor module.so:key1=value1,key2=value2`
 
 Applies a dynamically loadable rate governor. module.so is the name of the preloadable module, which is followed by a number of property assignments (key1=value1). The rate governor controls the transmission rate according to various criteria, such as congestion information received from a routing or encapsulating device. See comments in /usr/include/udpcast/rateGovernor.h and example in examples/rateGovernor for more details
 
@@ -177,13 +179,13 @@ Every so much milliseconds, print some statistics to stderr: how much bytes sent
 
 By default, udp-sender only prints the position in uncompressed file if the 2 following conditions are met:
 
-        - Input is piped via a compressor (-p option).
-        - The primary input is seekable (file or device)
+- Input is piped via a compressor (-p option).
+- The primary input is seekable (file or device)
 
-    With the --print-uncompressed-position, options, you can change this behavior:
+With the --print-uncompressed-position, options, you can change this behavior:
 
-        - If flag is 0, uncompressed position will never be printed, even if above conditions are met
-        - If flag is 1, uncompressed position will always be printed, even if above conditions are not met
+- If flag is 0, uncompressed position will never be printed, even if above conditions are met
+- If flag is 1, uncompressed position will always be printed, even if above conditions are not met
 
 `--log file`
 
