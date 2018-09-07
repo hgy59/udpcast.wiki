@@ -199,3 +199,32 @@ Do not display progress statistics.
 
 Every so much seconds, log instantenous bandwidth seen during that period. Note: this is different from the bandwidth displayed to stderr of the receiver, which is the average since start of transmission. 
 
+## Logging and statistics options
+
+The options instruct udp-sender to log some additional statistics to a file:
+
+`--stat-period seconds`
+
+Every so much milliseconds, print some statistics to stderr: how much bytes sent so far log, position in uncompressed file (if applicable), retransmit count... By default, this is printed every half second.
+
+`--print-uncompressed-position flag`
+
+By default, udp-sender only prints the position in uncompressed file if the 2 following conditions are met:
+- Input is piped via a compressor (`-p` option).
+- The primary input is seekable (file or device)
+
+With the `--print-uncompressed-position` options, you can change this behavior:
+- If flag is 0, uncompressed position will never be printed, even if above conditions are met
+- If flag is 1, uncompressed position will always be printed, even if above conditions are not met
+
+`--log file`
+
+Logs some stuff into file.
+
+`--no-progress`
+
+Do not display progress statistics.
+
+`--bw-period seconds`
+
+Every so much seconds, log instantenous bandwidth seen during that period. Note: this is different from the bandwidth displayed to stderr of the receiver, which is the average since start of transmission. 
